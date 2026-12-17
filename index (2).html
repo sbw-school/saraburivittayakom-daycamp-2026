@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบสอบถามความพึงพอใจ กิจกรรมเข้าค่าย ม.2</title>
+  <!-- ไอคอนโลโก้บนแท็บเบราว์เซอร์ (Favicon) -->
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1SNTV-J3ei2wofAjXtGED80sds3YbEanM&sz=w128">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Sarabun', sans-serif; background-color: #f0f4f8; }
+    .rating-radio:checked + label { background-color: #2563eb; color: white; border-color: #2563eb; }
+  </style>
+</head>
+<body class="py-8 px-4">
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+    <!-- Header พร้อมโลโก้โรงเรียน -->
+    <div class="bg-blue-700 text-white p-6 text-center">
+      <img src="https://drive.google.com/thumbnail?id=1SNTV-J3ei2wofAjXtGED80sds3YbEanM&sz=w500" 
+           alt="โลโก้โรงเรียนสระบุรีวิทยาคม" 
+           class="w-24 h-24 mx-auto mb-3 rounded-full bg-white p-1.5 shadow-md object-contain">
+      <h1 class="text-2xl font-bold mb-2">แบบสอบถามความรู้สึกและความพึงพอใจของนักเรียน</h1>
+      <p class="text-blue-100">กิจกรรมเข้าค่าย ลูกเสือ ยุวกาชาด และผู้บำเพ็ญประโยชน์ ระดับชั้น ม.2 (Day Camp)</p>
+      <p class="text-sm text-blue-200 mt-1">วันศุกร์ที่ 18 ธันวาคม 2569 ณ ค่ายลูกเสือชั่วคราวโรงเรียนสระบุรีวิทยาคม</p>
+    </div>
+
+    <form id="evalForm" class="p-6 space-y-8">
+      <!-- ส่วนที่ 1 -->
+      <section>
+        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-4">ส่วนที่ 1: ข้อมูลทั่วไปของนักเรียน</h2>
+        <div class="space-y-4">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-2">1. สังกัด</label>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ลูกเสือ" required class="w-4 h-4 text-blue-600"> ลูกเสือ</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ยุวกาชาด" class="w-4 h-4 text-blue-600"> ยุวกาชาด</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ผู้บำเพ็ญประโยชน์" class="w-4 h-4 text-blue-600"> ผู้บำเพ็ญประโยชน์</label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">2. ห้องเรียน</label>
+            <select name="classroom" id="classroomSelect" required class="w-full sm:w-1/2 border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="">-- เลือกห้องเรียน --</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ส่วนที่ 2 -->
+      <section>
+        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-2">ส่วนที่ 2: ให้คะแนนความพึงพอใจและสิ่งที่ได้เรียนรู้</h2>
+        <p class="text-sm text-gray-600 mb-4 bg-blue-50 p-3 rounded-lg">
+          <strong>เกณฑ์คะแนน:</strong> 5 = ชอบมากที่สุด/ดีเยี่ยม | 4 = ชอบมาก/ดี | 3 = ปานกลาง/พอใช้ | 2 = น้อย/ควรปรับปรุง | 1 = น้อยที่สุด
+        </p>
+
+        <div id="ratingContainer" class="space-y-6"></div>
+      </section>
+
+      <!-- ส่วนที่ 3 -->
+      <section>
+        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-4">ส่วนที่ 3: บอกความในใจและข้อเสนอแนะ</h2>
+        <div class="space-y-4">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">1. ฐานไหนที่ชอบหรือประทับใจที่สุด? และได้เรียนรู้อะไรจากฐานนั้น?</label>
+            <textarea name="favorite_base" rows="3" placeholder="พิมพ์คำตอบของคุณที่นี่..." class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">2. มีอะไรที่อยากให้ปรับปรุง หรืออยากเสนอแนะสำหรับการเข้าค่ายครั้งต่อไปไหม?</label>
+            <textarea name="suggestion" rows="3" placeholder="พิมพ์คำตอบของคุณที่นี่..." class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="pt-4 text-center">
+        <button type="submit" id="submitBtn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-xl shadow transition duration-200">
+          ส่งแบบประเมิน
+        </button>
+      </div>
+    </form>
+
+    <!-- Success Message -->
+    <div id="successMsg" class="hidden p-10 text-center space-y-4">
+      <div class="text-5xl">🎉</div>
+      <h2 class="text-2xl font-bold text-green-600">บันทึกข้อมูลเรียบร้อยแล้ว!</h2>
+      <p class="text-gray-600">ขอบคุณทุกคนที่ร่วมตอบแบบสอบถามนะ!</p>
+      <button onclick="location.reload()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">ทำแบบประเมินอีกครั้ง</button>
+    </div>
+  </div>
+
+  <script>
+    // สร้างตัวเลือกห้องเรียน ม.2/1 ถึง ม.2/15 (ปรับแก้จำนวนห้องได้ตรงเลข 15)
+    const classroomSelect = document.getElementById('classroomSelect');
+    const totalRooms = 15;
+    for (let i = 1; i <= totalRooms; i++) {
+      const opt = document.createElement('option');
+      const roomNum = String(i).padStart(2, '0');
+      opt.value = `ม.2/${roomNum}`;
+      opt.textContent = `ม.2/${i}`;
+      classroomSelect.appendChild(opt);
+    }
+
+    // รายการคำถามส่วนที่ 2 (รองรับหัวข้อย่อย)
+    const sections = [
+      {
+        title: "1. ด้านกิจกรรมตามฐานทั้ง 4 ฐาน",
+        items: [
+          { id: "q1_1", label: "1.1 ฐานที่ 1: บุกเบิก (สนุกและได้ฝึกทักษะเงื่อนตะกรุดเบ็ด ประกบ 2 กากบาท ทำเครื่องยิงโรมัน ยิงลูกโป่ง)" },
+          { id: "q1_2", label: "1.2 ฐานที่ 2: ผจญภัย (ทั้ง 6 ฐานท้าทาย สนุก และปลอดภัย)" },
+          { id: "q1_3", label: "1.3 ฐานที่ 3: ปภ. สาธารณภัย (เข้าใจวิธีทำ CPR ช่วยคนอาหารติดคอ แก๊สรั่ว และการใช้เครื่องดับเพลิง)" },
+          { id: "q1_4", label: "1.4 ฐานที่ 4: นันทนาการ (เพลง เกม การเต้น การร้อง สนุกสนานและผ่อนคลาย)" }
+        ]
+      },
+      {
+        title: "2. ด้านคุณครู ผู้กำกับ และวิทยากร",
+        items: [
+          { id: "q2_1", label: "2.1 วิทยากรจาก ปภ. สระบุรี อธิบายเข้าใจง่าย สาธิตชัดเจน" },
+          { id: "q2_2", label: "2.2 คุณครูและผู้กำกับดูแลเอาใจใส่ ให้คำแนะนำอย่างเป็นกันเอง" },
+          { id: "q2_3", label: "2.3 บรรยากาศในการเข้าค่ายสนุกสนาน ไม่เครียด" }
+        ]
+      },
+      {
+        title: "3. ด้านเวลา สถานที่ และความเรียบร้อย",
+        items: [
+          { id: "q3_1", label: "3.1 การรวมแถว พิธีเปิด-ปิด และชี้แจงกติกาชัดเจน ไม่ยืดเยื้อ" },
+          { id: "q3_2", label: "3.2 เวลาในการทำกิจกรรมแต่ละฐานและการเวียนฐานกำลังพอดี" },
+          { id: "q3_3", label: "3.3 เวลาพักกลางวัน (12.00 - 13.00 น.) เพียงพอและเหมาะสม" },
+          { id: "q3_4", label: "3.4 สถานที่และอุปกรณ์มีความพร้อมและปลอดภัย" }
+        ]
+      },
+      {
+        title: "4. ด้านอาหารกลางวันและอาหารว่าง (เบรก)",
+        items: [
+          { isSubtitle: true, label: "4.1 อาหารกลางวัน" },
+          { id: "q4_1_1", label: "- รสชาติของอาหารกลางวัน", indent: true },
+          { id: "q4_1_2", label: "- ปริมาณและความเพียงพอของอาหารกลางวัน", indent: true },
+          { isSubtitle: true, label: "4.2 อาหารว่างและเครื่องดื่ม (เบรก)" },
+          { id: "q4_2_1", label: "- รสชาติของอาหารว่างและเครื่องดื่ม (เบรก)", indent: true },
+          { id: "q4_2_2", label: "- ปริมาณและความเพียงพอของอาหารว่างและเครื่องดื่ม (เบรก)", indent: true }
+        ]
+      },
+      {
+        title: "5. ด้านสิ่งที่นักเรียนได้รับ",
+        items: [
+          { id: "q5_1", label: "5.1 ได้ความรู้และทักษะการเอาตัวรอดที่นำไปใช้ได้จริงในชีวิตประจำวัน" },
+          { id: "q5_2", label: "5.2 ได้ฝึกความสามัคคีและการทำงานเป็นทีมกับเพื่อนๆ" },
+          { id: "q5_3", label: "5.3 ภาพรวมความประทับใจในการเข้าค่าย Day Camp ครั้งนี้" }
+        ]
+      }
+    ];
+
+    // สร้างปุ่มเลือกคะแนน 1-5 อัตโนมัติ
+    const container = document.getElementById('ratingContainer');
+    sections.forEach(sec => {
+      const secDiv = document.createElement('div');
+      secDiv.className = "space-y-3";
+      secDiv.innerHTML = `<h3 class="font-bold text-gray-800 bg-gray-100 px-3 py-2 rounded-lg">${sec.title}</h3>`;
+      
+      sec.items.forEach(item => {
+        if (item.isSubtitle) {
+          const sub = document.createElement('div');
+          sub.className = "font-semibold text-blue-700 pt-2 pb-1 px-2 border-b border-blue-100";
+          sub.textContent = item.label;
+          secDiv.appendChild(sub);
+          return;
+        }
+
+        const row = document.createElement('div');
+        row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3 ${item.indent ? 'pl-6 pr-2' : 'px-2'}`;
+        
+        let radios = '';
+        for (let i = 5; i >= 1; i--) {
+          radios += `
+            <div>
+              <input type="radio" id="${item.id}_${i}" name="${item.id}" value="${i}" required class="hidden rating-radio">
+              <label for="${item.id}_${i}" class="flex items-center justify-center w-9 h-9 rounded-full border border-gray-300 text-gray-700 font-semibold cursor-pointer hover:bg-blue-50 transition">${i}</label>
+            </div>
+          `;
+        }
+
+        row.innerHTML = `
+          <div class="text-sm text-gray-700 sm:w-2/3">${item.label}</div>
+          <div class="flex gap-2 justify-start sm:justify-end">${radios}</div>
+        `;
+        secDiv.appendChild(row);
+      });
+      container.appendChild(secDiv);
+    });
+
+    // ส่งข้อมูลไปยัง Google Apps Script
+    const scriptURL = 'นำ_URL_จาก_APPS_SCRIPT_มาวางตรงนี้';
+    const form = document.getElementById('evalForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'กำลังบันทึกข้อมูล...';
+
+      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(response => {
+          form.classList.add('hidden');
+          document.getElementById('successMsg').classList.remove('hidden');
+        })
+        .catch(error => {
+          alert('เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง');
+          submitBtn.disabled = false;
+          submitBtn.innerText = 'ส่งแบบประเมิน';
+        });
+    });
+  </script>
+</body>
+</html>
