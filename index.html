@@ -11,6 +11,13 @@
   <style>
     body { font-family: 'Sarabun', sans-serif; background-color: #f0f4f8; }
     .rating-radio:checked + label { background-color: #2563eb; color: white; border-color: #2563eb; }
+    .unanswered {
+      background-color: #fef2f2 !important;
+      border: 2px solid #ef4444 !important;
+      border-radius: 0.75rem;
+      padding: 0.75rem !important;
+      transition: all 0.3s ease;
+    }
   </style>
 </head>
 <body class="py-8 px-4">
@@ -25,23 +32,26 @@
       <p class="text-sm text-blue-200 mt-1">วันศุกร์ที่ 18 ธันวาคม 2569 ณ ค่ายลูกเสือชั่วคราวโรงเรียนสระบุรีวิทยาคม</p>
     </div>
 
-    <form id="evalForm" class="p-6 space-y-8">
+    <!-- ใส่ novalidate เพื่อใช้ระบบแจ้งเตือนที่เราเขียนเองให้เห็นชัดๆ -->
+    <form id="evalForm" novalidate class="p-6 space-y-8">
       <!-- ส่วนที่ 1 -->
       <section>
-        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-4">ส่วนที่ 1: ข้อมูลทั่วไปของนักเรียน</h2>
+        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-4">
+          ส่วนที่ 1: ข้อมูลทั่วไปของนักเรียน <span class="text-sm font-normal text-red-500">(*จำเป็นต้องตอบ)</span>
+        </h2>
         <div class="space-y-4">
-          <div>
-            <label class="block font-semibold text-gray-700 mb-2">1. สังกัด</label>
+          <div id="wrap_group_type" class="p-2 rounded-lg">
+            <label class="block font-semibold text-gray-700 mb-2">1. สังกัด <span class="text-red-500">*</span></label>
             <div class="flex flex-wrap gap-4">
-              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ลูกเสือ" required class="w-4 h-4 text-blue-600"> ลูกเสือ</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ลูกเสือ" class="w-4 h-4 text-blue-600"> ลูกเสือ</label>
               <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ยุวกาชาด" class="w-4 h-4 text-blue-600"> ยุวกาชาด</label>
               <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="group_type" value="ผู้บำเพ็ญประโยชน์" class="w-4 h-4 text-blue-600"> ผู้บำเพ็ญประโยชน์</label>
             </div>
           </div>
 
-          <div>
-            <label class="block font-semibold text-gray-700 mb-1">2. ห้องเรียน</label>
-            <select name="classroom" id="classroomSelect" required class="w-full sm:w-1/2 border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <div id="wrap_classroom" class="p-2 rounded-lg">
+            <label class="block font-semibold text-gray-700 mb-1">2. ห้องเรียน <span class="text-red-500">*</span></label>
+            <select name="classroom" id="classroomSelect" class="w-full sm:w-1/2 border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="">-- เลือกห้องเรียน --</option>
             </select>
           </div>
@@ -50,7 +60,9 @@
 
       <!-- ส่วนที่ 2 -->
       <section>
-        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-2">ส่วนที่ 2: ให้คะแนนความพึงพอใจและสิ่งที่ได้เรียนรู้</h2>
+        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-2">
+          ส่วนที่ 2: ให้คะแนนความพึงพอใจและสิ่งที่ได้เรียนรู้ <span class="text-sm font-normal text-red-500">(*จำเป็นต้องตอบครบทุกข้อ)</span>
+        </h2>
         <p class="text-sm text-gray-600 mb-4 bg-blue-50 p-3 rounded-lg">
           <strong>เกณฑ์คะแนน:</strong> 5 = ชอบมากที่สุด/ดีเยี่ยม | 4 = ชอบมาก/ดี | 3 = ปานกลาง/พอใช้ | 2 = น้อย/ควรปรับปรุง | 1 = น้อยที่สุด
         </p>
@@ -60,18 +72,23 @@
 
       <!-- ส่วนที่ 3 -->
       <section>
-        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-4">ส่วนที่ 3: บอกความในใจและข้อเสนอแนะ</h2>
+        <h2 class="text-lg font-bold text-blue-800 border-b-2 border-blue-200 pb-2 mb-4">
+          ส่วนที่ 3: บอกความในใจและข้อเสนอแนะ <span class="text-sm font-normal text-gray-500">(ไม่บังคับ)</span>
+        </h2>
         <div class="space-y-4">
           <div>
             <label class="block font-semibold text-gray-700 mb-1">1. ฐานไหนที่ชอบหรือประทับใจที่สุด? และได้เรียนรู้อะไรจากฐานนั้น?</label>
-            <textarea name="favorite_base" rows="3" placeholder="พิมพ์คำตอบของคุณที่นี่..." class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <textarea name="favorite_base" rows="3" placeholder="พิมพ์คำตอบของคุณที่นี่ (เว้นว่างได้)..." class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
           </div>
           <div>
             <label class="block font-semibold text-gray-700 mb-1">2. มีอะไรที่อยากให้ปรับปรุง หรืออยากเสนอแนะสำหรับการเข้าค่ายครั้งต่อไปไหม?</label>
-            <textarea name="suggestion" rows="3" placeholder="พิมพ์คำตอบของคุณที่นี่..." class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <textarea name="suggestion" rows="3" placeholder="พิมพ์คำตอบของคุณที่นี่ (เว้นว่างได้)..." class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
           </div>
         </div>
       </section>
+
+      <!-- กล่องข้อความแจ้งเตือนเมื่อกรอกไม่ครบ -->
+      <div id="errorBanner" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl text-center font-semibold"></div>
 
       <div class="pt-4 text-center">
         <button type="submit" id="submitBtn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-xl shadow transition duration-200">
@@ -135,9 +152,9 @@
           { isSubtitle: true, label: "4.1 อาหารกลางวัน" },
           { id: "q4_1_1", label: "- รสชาติของอาหารกลางวัน", indent: true },
           { id: "q4_1_2", label: "- ปริมาณและความเพียงพอของอาหารกลางวัน", indent: true },
-          { isSubtitle: true, label: "4.2 อาหารว่างและเครื่องดื่ม " },
-          { id: "q4_2_1", label: "- รสชาติของอาหารว่างและเครื่องดื่ม ", indent: true },
-          { id: "q4_2_2", label: "- ปริมาณและความเพียงพอของอาหารว่างและเครื่องดื่ม ", indent: true }
+          { isSubtitle: true, label: "4.2 อาหารว่างและเครื่องดื่ม" },
+          { id: "q4_2_1", label: "- รสชาติของอาหารว่างและเครื่องดื่ม", indent: true },
+          { id: "q4_2_2", label: "- ปริมาณและความเพียงพอของอาหารว่างและเครื่องดื่ม", indent: true }
         ]
       },
       {
@@ -150,8 +167,10 @@
       }
     ];
 
-    // สร้างปุ่มเลือกคะแนน 1-5 อัตโนมัติ
+    // สร้างปุ่มเลือกคะแนน 1-5 อัตโนมัติ และเก็บรายการ id คำถามที่บังคับตอบ
     const container = document.getElementById('ratingContainer');
+    const requiredQuestionIds = [];
+
     sections.forEach(sec => {
       const secDiv = document.createElement('div');
       secDiv.className = "space-y-3";
@@ -166,21 +185,24 @@
           return;
         }
 
+        requiredQuestionIds.push(item.id);
+
         const row = document.createElement('div');
+        row.id = `row_${item.id}`;
         row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3 ${item.indent ? 'pl-6 pr-2' : 'px-2'}`;
         
         let radios = '';
         for (let i = 5; i >= 1; i--) {
           radios += `
             <div>
-              <input type="radio" id="${item.id}_${i}" name="${item.id}" value="${i}" required class="hidden rating-radio">
+              <input type="radio" id="${item.id}_${i}" name="${item.id}" value="${i}" class="hidden rating-radio">
               <label for="${item.id}_${i}" class="flex items-center justify-center w-9 h-9 rounded-full border border-gray-300 text-gray-700 font-semibold cursor-pointer hover:bg-blue-50 transition">${i}</label>
             </div>
           `;
         }
 
         row.innerHTML = `
-          <div class="text-sm text-gray-700 sm:w-2/3">${item.label}</div>
+          <div class="text-sm text-gray-700 sm:w-2/3">${item.label} <span class="text-red-500">*</span></div>
           <div class="flex gap-2 justify-start sm:justify-end">${radios}</div>
         `;
         secDiv.appendChild(row);
@@ -188,13 +210,82 @@
       container.appendChild(secDiv);
     });
 
-    // ส่งข้อมูลไปยัง Google Apps Script
-    const scriptURL = 'นhttps://script.google.com/macros/s/AKfycbzFs4KoR_xQ1VVe9zZc-5jJF551q4bYINlyIXxuL5dxtJh6aOdu1cWtTkcgdKxe_POCgA/exec';
+    // ลบกรอบสีแดงออกทันทีเมื่อนักเรียนเลือกคำตอบในข้อนั้น
+    document.querySelectorAll('input[name="group_type"]').forEach(el => {
+      el.addEventListener('change', () => {
+        document.getElementById('wrap_group_type').classList.remove('unanswered');
+      });
+    });
+    classroomSelect.addEventListener('change', () => {
+      if (classroomSelect.value) {
+        document.getElementById('wrap_classroom').classList.remove('unanswered');
+      }
+    });
+    requiredQuestionIds.forEach(id => {
+      document.querySelectorAll(`input[name="${id}"]`).forEach(el => {
+        el.addEventListener('change', () => {
+          document.getElementById(`row_${id}`).classList.remove('unanswered');
+        });
+      });
+    });
+
+    // ส่งข้อมูลไปยัง Google Apps Script (ลบตัว "น" ด้านหน้า URL ออกให้แล้ว)
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzFs4KoR_xQ1VVe9zZc-5jJF551q4bYINlyIXxuL5dxtJh6aOdu1cWtTkcgdKxe_POCgA/exec';
     const form = document.getElementById('evalForm');
     const submitBtn = document.getElementById('submitBtn');
+    const errorBanner = document.getElementById('errorBanner');
 
     form.addEventListener('submit', e => {
       e.preventDefault();
+
+      // ล้างแจ้งเตือนเดิม
+      errorBanner.classList.add('hidden');
+      let firstMissingEl = null;
+      let missingCount = 0;
+
+      // ตรวจสอบส่วนที่ 1: สังกัด
+      const groupChecked = document.querySelector('input[name="group_type"]:checked');
+      const wrapGroup = document.getElementById('wrap_group_type');
+      if (!groupChecked) {
+        wrapGroup.classList.add('unanswered');
+        missingCount++;
+        if (!firstMissingEl) firstMissingEl = wrapGroup;
+      } else {
+        wrapGroup.classList.remove('unanswered');
+      }
+
+      // ตรวจสอบส่วนที่ 1: ห้องเรียน
+      const wrapRoom = document.getElementById('wrap_classroom');
+      if (!classroomSelect.value) {
+        wrapRoom.classList.add('unanswered');
+        missingCount++;
+        if (!firstMissingEl) firstMissingEl = wrapRoom;
+      } else {
+        wrapRoom.classList.remove('unanswered');
+      }
+
+      // ตรวจสอบส่วนที่ 2: ทุกข้อ (ส่วนที่ 3 ไม่บังคับ)
+      requiredQuestionIds.forEach(id => {
+        const checked = document.querySelector(`input[name="${id}"]:checked`);
+        const row = document.getElementById(`row_${id}`);
+        if (!checked) {
+          row.classList.add('unanswered');
+          missingCount++;
+          if (!firstMissingEl) firstMissingEl = row;
+        } else {
+          row.classList.remove('unanswered');
+        }
+      });
+
+      // หากมีข้อที่ยังไม่ได้ตอบ ให้แจ้งเตือนและเลื่อนหน้าจอไปหามัน
+      if (missingCount > 0) {
+        errorBanner.textContent = `กรุณาตอบคำถามให้ครบก่อนส่ง (ยังไม่ได้ตอบ ${missingCount} ข้อ ดูข้อที่ตีกรอบสีแดง)`;
+        errorBanner.classList.remove('hidden');
+        firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // ถ้าตอบครบแล้ว จึงเริ่มส่งข้อมูล
       submitBtn.disabled = true;
       submitBtn.innerText = 'กำลังบันทึกข้อมูล...';
 
