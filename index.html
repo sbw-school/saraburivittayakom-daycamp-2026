@@ -110,10 +110,9 @@
     // สร้างตัวเลือกห้องเรียน ม.2/1 ถึง ม.2/20
     const classroomSelect = document.getElementById('classroomSelect');
     const totalRooms = 20;
-    for (let i = 1; i <= totalRooms; i++) {
+   for (let i = 1; i <= totalRooms; i++) {
       const opt = document.createElement('option');
-      const roomNum = String(i).padStart(2, '0');
-      opt.value = `ม.2/${roomNum}`;
+      opt.value = `ม.2/${i}`;
       opt.textContent = `ม.2/${i}`;
       classroomSelect.appendChild(opt);
     }
