@@ -107,9 +107,9 @@
   </div>
 
   <script>
-    // สร้างตัวเลือกห้องเรียน ม.2/1 ถึง ม.2/15 (ปรับแก้จำนวนห้องได้ตรงเลข 15)
+    // สร้างตัวเลือกห้องเรียน ม.2/1 ถึง ม.2/20
     const classroomSelect = document.getElementById('classroomSelect');
-    const totalRooms = 15;
+    const totalRooms = 20;
     for (let i = 1; i <= totalRooms; i++) {
       const opt = document.createElement('option');
       const roomNum = String(i).padStart(2, '0');
@@ -229,7 +229,7 @@
       });
     });
 
-    // ส่งข้อมูลไปยัง Google Apps Script (ลบตัว "น" ด้านหน้า URL ออกให้แล้ว)
+    // ส่งข้อมูลไปยัง Google Apps Script
     const scriptURL = 'https://script.google.com/macros/s/AKfycbzFs4KoR_xQ1VVe9zZc-5jJF551q4bYINlyIXxuL5dxtJh6aOdu1cWtTkcgdKxe_POCgA/exec';
     const form = document.getElementById('evalForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -303,3 +303,4 @@
   </script>
 </body>
 </html>
+```[cite: 6]
